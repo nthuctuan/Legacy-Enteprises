@@ -15,7 +15,7 @@
       --accent-text: #0c0d10;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -105,12 +105,17 @@
       transition: opacity 150ms ease, transform 150ms ease;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       opacity: 0.9;
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .status {
@@ -175,21 +180,23 @@
         aria-label="Email address"
         required
       />
-      <button type="submit">Notify me</button>
+      <button type="submit" id="submit-btn">Notify me</button>
     </form>
     <div class="status" id="status" role="status" aria-live="polite"></div>
 
     <footer>
-      Questions? <a href="mailto:hello@example.com">hello@example.com</a>
+      Questions? <a href="mailto:nthuctuan@gmail.com">nthuctuan@gmail.com</a>
     </footer>
   </main>
 
   <script>
+    const ENDPOINT = "https://formsubmit.co/ajax/nthuctuan@gmail.com";
     const form = document.getElementById("notify-form");
     const emailInput = document.getElementById("email");
+    const submitBtn = document.getElementById("submit-btn");
     const status = document.getElementById("status");
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const value = emailInput.value.trim();
 
@@ -199,9 +206,36 @@
         return;
       }
 
-      // Connect this to Formspree, Buttondown, ConvertKit, or your own API endpoint
-      status.textContent = "You're on the list. We'll reach out at launch.";
-      form.reset();
+      submitBtn.disabled = true;
+      status.textContent = "Sending...";
+
+      try {
+        const response = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            email: value,
+            _subject: "New Waitlist Signup",
+            _template: "table"
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && (data.success === "true" || data.success === true)) {
+          status.textContent = "You're on the list. We'll reach out at launch.";
+          form.reset();
+        } else {
+          status.textContent = data.message || "Could not submit right now. Please try again.";
+        }
+      } catch (err) {
+        status.textContent = "Network error. Please try again or email nthuctuan@gmail.com.";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   </script>
 </body>
