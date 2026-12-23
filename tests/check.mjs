@@ -103,9 +103,10 @@ if (chromium) {
   let axeSrc = null;
   try { axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.warn('axe-core chybí – přeskakuji kontrolu přístupnosti'); }
   if (axeSrc) {
-    const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
+    const page = await browser.newPage({ viewport: { width: 1366, height: 860 }, reducedMotion: 'reduce' });
     for (const u of pages) {
       await page.goto(base + u); await page.addScriptTag({ content: axeSrc });
+      await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
       await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')));
       const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((x) => `${x.id}: ${x.nodes[0].target.join(' ')}`));
       for (const x of v) fail(`${u}: přístupnost ${x}`);
