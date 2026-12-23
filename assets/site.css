@@ -119,3 +119,4 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .lead-form--dark .choices label { color: var(--c-ink); }
 .lead-form--dark .wizard__bar { background: var(--c-line-dark); }
 .lead-form--dark .wizard__bar span { background: var(--c-white); }
+.band .note { color: var(--c-silver); }

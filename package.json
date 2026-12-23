@@ -7,5 +7,8 @@
     "og": "node tools/og.mjs",
     "start": "python3 -m http.server 8000"
   },
-  "devDependencies": { "playwright": "^1.49.0" }
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.49.0"
+  }
 }

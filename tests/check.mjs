@@ -99,6 +99,18 @@ if (chromium) {
     await Promise.all([page.waitForURL(/podekovani\.html/, { timeout: 5000 }).catch(() => fail('wizard: po odeslání nepřešel na poděkování')), page.click('button[type="submit"]')]);
     await ctx.close();
   }
+  // přístupnost (axe-core, WCAG 2 A/AA) – jen pokud je nainstalovaný
+  let axeSrc = null;
+  try { axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.warn('axe-core chybí – přeskakuji kontrolu přístupnosti'); }
+  if (axeSrc) {
+    const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
+    for (const u of pages) {
+      await page.goto(base + u); await page.addScriptTag({ content: axeSrc });
+      await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')));
+      const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((x) => `${x.id}: ${x.nodes[0].target.join(' ')}`));
+      for (const x of v) fail(`${u}: přístupnost ${x}`);
+    }
+  }
   await browser.close();
 }
 server.close();
