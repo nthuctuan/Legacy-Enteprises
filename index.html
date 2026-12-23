@@ -1,238 +1,299 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="cs">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coming Soon — Legacy Enterprises</title>
-  <style>
-    :root {
-      --bg: #0c0d10;
-      --surface: #14161b;
-      --text: #f4f5f7;
-      --muted: #9aa0ad;
-      --border: rgba(255, 255, 255, 0.12);
-      --accent: #ffffff;
-      --accent-text: #0c0d10;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1.25rem;
-      background: radial-gradient(circle at 50% 0%, #1c1f27 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 34rem;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      padding: 0.35rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 6vw, 3.5rem);
-      font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 28rem;
-      margin: 0 auto 2rem;
-    }
-
-    form {
-      display: flex;
-      gap: 0.5rem;
-      background: var(--surface);
-      padding: 0.35rem;
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-    }
-
-    input[type="email"] {
-      flex: 1;
-      min-width: 0;
-      padding: 0.75rem 0.9rem;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    input[type="email"]::placeholder {
-      color: var(--muted);
-    }
-
-    button {
-      padding: 0.75rem 1.2rem;
-      border: 0;
-      border-radius: 0.5rem;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 150ms ease, transform 150ms ease;
-    }
-
-    button:hover:not(:disabled) {
-      opacity: 0.9;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .status {
-      margin-top: 0.85rem;
-      min-height: 1.25rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 3.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
-    }
-
-    footer a:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    @media (max-width: 480px) {
-      form {
-        flex-direction: column;
-        background: transparent;
-        border: 0;
-        padding: 0;
-        gap: 0.65rem;
-      }
-
-      input[type="email"] {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 0.75rem;
-      }
-
-      button {
-        padding: 0.85rem 1.2rem;
-        border-radius: 0.75rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Enterprises – příprava firmy na předání a prodej</title>
+<meta name="description" content="Připravíme vaši firmu na předání v rodině, vlastním lidem nebo na prodej. Začněte diagnostikou „Připraveno k předání“ – česky i vietnamsky, důvěrně.">
+<link rel="canonical" href="https://legacyenterprises.cz/">
+<link rel="alternate" hreflang="cs" href="https://legacyenterprises.cz/">
+<link rel="alternate" hreflang="vi" href="https://legacyenterprises.cz/vi/">
+<meta property="og:title" content="Legacy Enterprises – Připraveni na budoucnost?">
+<meta property="og:description" content="Rozjezd · Rozvoj · Nástupnictví. Příprava firmy na předání a prodej – začněte diagnostikou.">
+<meta property="og:url" content="https://legacyenterprises.cz/">
+<meta property="og:image" content="https://legacyenterprises.cz/assets/img/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/manrope-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/koncept.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/koncept.js" defer></script>
+<script src="assets/forms.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Legacy Enterprises s.r.o.","url":"https://legacyenterprises.cz/","email":"legacyenterprises.cz@gmail.com","taxID":"30341884","areaServed":"CZ","knowsLanguage":["cs","vi","en"],"description":"Příprava malých a středních firem na předání a prodej."}
+</script>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Launching Soon</span>
-    <h1>Something quiet and useful is on the way.</h1>
-    <p>We’re putting the final polish on a new experience. Leave your email and we’ll let you know when doors open.</p>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-    <form id="notify-form" novalidate>
-      <input type="hidden" name="access_key" value="87440ae8-a6c4-4532-931f-6975420a26d3" />
-      <input type="hidden" name="subject" value="New Waitlist Signup — Legacy Enterprises" />
-      <input type="hidden" name="from_name" value="Waitlist Landing Page" />
-      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+<header class="top">
+  <a class="top__logo" href="#uvod" aria-label="Legacy Enterprises – na začátek">
+    <img class="top__full" src="assets/img/legent-grafit.svg" alt="Legent – Legacy Enterprises" width="144" height="24">
+    <img class="top__mark" src="assets/img/favicon.svg" alt="Legent – Legacy Enterprises" width="32" height="32">
+  </a>
+  <nav class="top__nav" aria-label="Hlavní navigace">
+    <a href="diagnostika.html">Diagnostika</a>
+    <a href="test-pripravenosti.html">Test připravenosti</a>
+    <a href="pripadova-studie.html">Výzkum</a>
+    <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </nav>
+  <a class="btn btn--small" href="#kontakt">Připraveni na změnu</a>
+</header>
 
-      <input
-        type="email"
-        id="email"
-        name="email"
-        placeholder="you@example.com"
-        aria-label="Email address"
-        required
-      />
-      <button type="submit" id="submit-btn">Notify me</button>
-    </form>
-    <div class="status" id="status" role="status" aria-live="polite"></div>
+<!-- ŠIPKA – jeden „had“ přes celou stránku; kreslí ji assets/koncept.js podle kotev [data-a]. -->
+<div class="arrow" aria-hidden="true">
+  <svg class="arrow__svg" focusable="false">
+    <defs><filter id="arrow-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+    <path class="arrow__ghost" d="" filter="url(#arrow-soft)"/>
+    <path class="arrow__ring" d=""/>
+    <path class="arrow__marks" d=""/>
+    <path class="arrow__e" d=""/>
+    <path class="arrow__n" d=""/>
+    <path class="arrow__body" d=""/>
+  </svg>
+</div>
 
-    <footer>
-      Questions? <a href="mailto:legacyenterprises.cz@gmail.com">legacyenterprises.cz@gmail.com</a>
-    </footer>
-  </main>
+<main id="obsah">
 
-  <script>
-    const form = document.getElementById("notify-form");
-    const emailInput = document.getElementById("email");
-    const submitBtn = document.getElementById("submit-btn");
-    const status = document.getElementById("status");
+  <!-- 0 · ÚVOD -->
+  <section class="hero" id="uvod">
+    <div class="spot spot--hero" data-a="hero"></div>
+    <div class="hero__copy copy">
+      <p class="eyebrow">Legacy Enterprises · Rozjezd · Rozvoj · Nástupnictví</p>
+      <h1>Připraveni na&nbsp;<span class="hl">budoucnost</span>?</h1>
+      <p class="lead">Připravíme vaši firmu tak, aby fungovala <strong>i&nbsp;bez vás</strong> – ať ji jednou předáte v&nbsp;rodině, vlastním lidem, nebo ji <strong>dobře prodáte</strong>. Začínáme diagnostikou, ne smlouvou na roky.</p>
+      <div class="actions actions--center">
+        <a class="btn" href="#kontakt">Domluvit úvodní rozhovor</a>
+        <a class="link" href="test-pripravenosti.html">Test připravenosti (3 minuty)</a>
+      </div>
+      <ul class="trust" aria-label="Proč my">
+        <li>Důvěrně, s&nbsp;dohodou o&nbsp;mlčenlivosti</li>
+        <li>Česky, vietnamsky i&nbsp;anglicky</li>
+        <li>Úvodní rozhovor zdarma</li>
+      </ul>
+    </div>
+  </section>
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const value = emailInput.value.trim();
+  <!-- 1 · ROZJEZD – kapitola se na počítači připne, šipka projede naší osou -->
+  <section class="ch ch--start pin" id="rozjezd" data-pin>
+    <div class="pin__frame">
+      <div class="row">
+        <div class="copy reveal">
+          <p class="eyebrow">01 · Rozjezd podnikání</p>
+          <h2>Rozjeďte firmu <span class="hl">rychleji</span>.</h2>
+          <p class="lead">Na začátku podnikání je potřeba zvládnout pět velkých kroků. Sami na ně přicházíte postupně, často metodou pokus–omyl. S&nbsp;námi je projdete v&nbsp;pořadí, které dává smysl.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="tl" data-tl>
+          <p class="tl__label tl__label--ours">S&nbsp;Legacy Enterprises</p>
+          <div class="tl__axis tl__axis--ours">
+            <span class="tl__track" data-a="axis"></span>
+            <span class="tl__fill tl__fill--ours"></span>
+            <ol class="tl__ms" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+            <p class="tl__done">V&nbsp;cíli</p>
+          </div>
+          <ol class="tl__names">
+            <li><b>Založení firmy</b><span>právní forma, účty</span></li>
+            <li><b>Systémy</b><span>IT, web, účetnictví</span></li>
+            <li><b>Procesy</b><span>objednávky, fakturace</span></li>
+            <li><b>První zákazníci</b><span>nabídka, cena, prodej</span></li>
+            <li><b>První výsledky</b><span>tržby, marže, CF</span></li>
+          </ol>
+          <div class="tl__axis tl__axis--them">
+            <span class="tl__track"></span>
+            <span class="tl__fill"></span>
+            <ol class="tl__ms tl__ms--them" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+          </div>
+          <div class="tl__foot">
+            <div class="tl__them">
+              <p class="tl__label tl__label--them">Sami, bez naší pomoci</p>
+              <p class="tl__note">Názorné srovnání: obě cesty mají stejné milníky. Kolik času ušetříte, záleží na oboru a&nbsp;velikosti firmy.</p>
+            </div>
+            <p class="tl__saved">Stejné milníky, méně slepých uliček – a&nbsp;základ, na kterém se dá firma jednou předat</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      if (!value || !emailInput.checkValidity()) {
-        status.textContent = "Please enter a valid email address.";
-        emailInput.focus();
-        return;
-      }
+  <!-- TŘI VRSTVY – proudy šipky projedou za rámečkem nabídky, odrážky začernají (E) -->
+  <section class="ch ch--layers" id="vrstvy">
+    <div class="row layers">
+      <div class="layers__main">
+        <h2 class="layers__title reveal">Firmu, kterou lze předat, nesou tři vrstvy.</h2>
+        <p class="layers__lead reveal">Nástupce ani kupec nekupuje minulost, ale to, co firma zvládne bez vás. Proto se díváme na tři věci:</p>
+        <ul class="layers__list">
+          <li><span class="layers__bar" data-a="stripe"></span><p class="reveal"><b>Lidé</b><span>tým, který umí firmu vést</span></p></li>
+          <li><span class="layers__bar" data-a="stripe"></span><p class="reveal"><b>Procesy</b><span>postupy sepsané, ne jen v&nbsp;hlavě</span></p></li>
+          <li><span class="layers__bar" data-a="stripe"></span><p class="reveal"><b>Čísla</b><span>výsledky, kterým rozumí i&nbsp;cizí člověk</span></p></li>
+        </ul>
+      </div>
+      <aside class="layers__vs reveal" aria-label="Diagnostika Připraveno k předání">
+        <p class="eyebrow">První krok · Diagnostika</p>
+        <h3>„Připraveno k&nbsp;předání“</h3>
+        <p>Zmapujeme lidi, procesy a&nbsp;čísla vaší firmy a&nbsp;dostanete písemný plán předání: co brání nástupci nebo kupci, co zvyšuje hodnotu a&nbsp;v&nbsp;jakém pořadí to řešit. Za&nbsp;pevnou cenu, kterou znáte předem.</p>
+        <a class="btn" href="diagnostika.html">Co diagnostika obsahuje</a>
+      </aside>
+    </div>
+  </section>
 
-      submitBtn.disabled = true;
-      status.textContent = "Sending...";
+  <!-- 2 + 3 · ROZVOJ → GENERACE – připnutá scéna G → GEN → ∞ -->
+  <section class="scene pin" id="rozvoj" data-pin data-scene>
+    <div class="scene__frame pin__frame">
+      <div class="scene__dark" aria-hidden="true"></div>
+      <div class="scene__gen" data-a="gen"></div>
+      <div class="scene__text scene__text--a copy">
+        <p class="eyebrow">02 · Rozvoj podnikání</p>
+        <h2>Hodnota firmy se tvoří <span class="hl">roky</span> před předáním.</h2>
+        <p class="lead">Častou brzdou předání je, že firma stojí na majiteli. Proto ji posílíme tam, kde na tom nástupci a&nbsp;kupci záleží nejvíc:</p>
+        <ul class="keys">
+          <li><span class="keys__bar" data-a="key"></span><b>Nezávislost na majiteli</b> – rozhodnutí a&nbsp;vztahy nestojí jen na vás.</li>
+          <li><span class="keys__bar" data-a="key"></span><b>Čitelná čísla</b> – výsledky, které obstojí při každé prověrce.</li>
+          <li><span class="keys__bar" data-a="key"></span><b>Tým a&nbsp;procesy</b> – lidé, kteří firmu povedou i&nbsp;bez vás.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="test-pripravenosti.html">Jak je na tom vaše firma?</a>
+        </div>
+      </div>
+      <div class="scene__text scene__text--b copy" id="generace">
+        <p class="eyebrow">03 · Obměna generací</p>
+        <h2>Generace, která firmy rozjela, je teď <span class="hl hl--dark">předává</span>.</h2>
+        <p>Firmy založené v&nbsp;devadesátých letech vedou majitelé, kteří řeší, co dál. Nástupce se ale nenajde sám a&nbsp;příprava trvá déle, než většina čeká.</p>
+        <dl class="stats">
+          <div><dt><span class="count" data-to="42">42</span>&nbsp;tis.</dt><dd>obchodních společností patří majitelům narozeným v&nbsp;letech 1965–1969<small>Kurzy.cz, 2026</small></dd></div>
+          <div><dt><span class="count" data-to="62">62</span>&nbsp;%</dt><dd>majitelů v&nbsp;našem průzkumu nemá nástupce ani kupce, nebo neví<small>výzkum Legacy Enterprises, n = 55</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-      try {
-        const formData = new FormData(form);
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: formData
-        });
-        const data = await response.json();
+  <!-- 4 · NÁSTUPNICTVÍ – šipka ↑ stojí v pruhu vlevo -->
+  <section class="ch" id="nastupnictvi">
+    <div class="row">
+      <div class="lane"></div>
+      <div class="copy reveal">
+        <p class="eyebrow">04 · Nástupnictví firmy</p>
+        <h2>Předat, nebo prodat? <span class="hl">Obojí</span> je nástupnictví.</h2>
+        <p class="lead">Neexistuje jedna správná cesta. Pomůžeme vám vybrat tu, která sedí vám, vaší rodině i&nbsp;firmě – a&nbsp;projít ji bez zbytečných ztrát.</p>
+        <div class="paths">
+          <article><h3>V rodině</h3><p>Předání dětem nebo příbuzným s&nbsp;jasnými rolemi, časovým plánem a&nbsp;férovým nastavením vůči ostatním.</p></article>
+          <article><h3>Vlastním lidem</h3><p>Odkup firmy managementem nebo klíčovými zaměstnanci, kteří ji znají nejlépe.</p></article>
+          <article><h3>Novému majiteli</h3><p>Prodej strategickému kupci, investorovi nebo podnikateli, který hledá zavedenou firmu.</p></article>
+        </div>
 
-        if (response.ok && data.success) {
-          status.textContent = "You're on the list. We'll reach out at launch.";
-          form.reset();
-        } else {
-          status.textContent = data.message || "Submission failed. Check your access key.";
-        }
-      } catch (error) {
-        status.textContent = "Network or CORS error. Serve over http/https or check DevTools.";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
+        <h3 class="sub">Jak spolupráce probíhá</h3>
+        <ol class="steps">
+          <li><b>Úvodní rozhovor</b><span>30–45 minut, zdarma a&nbsp;důvěrně. Zjistíme, co řešíte a&nbsp;jestli vám umíme pomoct.</span></li>
+          <li><b>Diagnostika</b><span>Lidé, procesy, čísla. Výstupem je písemná zpráva a&nbsp;plán předání.</span></li>
+          <li><b>Příprava firmy</b><span>Postupně zlepšujeme to, na co se nástupce nebo kupec bude dívat.</span></li>
+          <li><b>Předání nebo prodej</b><span>Hledání nástupce či kupce a&nbsp;jednání až do podpisu – až když je firma připravená.</span></li>
+        </ol>
+
+        <aside class="proof">
+          <p class="eyebrow">Z&nbsp;našeho výzkumu · 74 respondentů, 2026</p>
+          <dl class="proof__nums">
+            <div><dt>5 z&nbsp;55</dt><dd>majitelů má nástupce i&nbsp;plán předání</dd></div>
+            <div><dt>40&nbsp;%</dt><dd>majitelů říká, že firma závisí na nich</dd></div>
+            <div><dt>45&nbsp;%</dt><dd>by nejvíc pomohla příprava firmy na předání</dd></div>
+          </dl>
+          <a class="link" href="pripadova-studie.html">Celý výzkum a&nbsp;metodika</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · OTÁZKY – šipka se otočí kolem konce a nakreslí kruh -->
+  <section class="ch" id="otazky">
+    <div class="row">
+      <div class="lane"></div>
+      <div class="copy reveal">
+        <p class="eyebrow">Otázky a odpovědi</p>
+        <h2>Co majitelé řeší, než se ozvou.</h2>
+        <div class="faq">
+          <details>
+            <summary>Kdy je správný čas začít řešit nástupnictví?</summary>
+            <p>Ideálně několik let předtím, než chcete firmu předat nebo prodat. Příprava – srozumitelná čísla, sepsané postupy, tým, který firmu povede – zabere víc času, než většina majitelů čeká. Čím dřív začnete, tím víc možností zůstane otevřených.</p>
+          </details>
+          <details>
+            <summary>Musím se hned rozhodnout, jestli firmu předám, nebo prodám?</summary>
+            <p>Ne. První krok je pro obě cesty stejný: připravit firmu tak, aby fungovala i&nbsp;bez vás. O&nbsp;tom, komu ji předáte, rozhodnete později – s&nbsp;lepšími podklady a&nbsp;v&nbsp;klidu.</p>
+          </details>
+          <details>
+            <summary>Dozví se o tom moji zaměstnanci nebo konkurence?</summary>
+            <p>Jen pokud to sami budete chtít. O&nbsp;vašich plánech ví jen ten, komu to dovolíte, a&nbsp;podrobnosti o&nbsp;firmě sdílíme s&nbsp;kýmkoli dalším až po podpisu dohody o&nbsp;mlčenlivosti.</p>
+          </details>
+          <details>
+            <summary>Kolik to stojí?</summary>
+            <p>Úvodní rozhovor je zdarma. Diagnostika má pevnou cenu, kterou vám řekneme předem podle velikosti firmy – žádné hodinové sazby bez konce. Navazující příprava nebo hledání nástupce se domlouvá zvlášť, až když víte, co přesně potřebujete.</p>
+          </details>
+          <details>
+            <summary>S&nbsp;jak velkými firmami pracujete?</summary>
+            <p>Se zavedenými malými a&nbsp;středními firmami – od živnosti s&nbsp;několika zaměstnanci po firmy s&nbsp;desítkami lidí. Pokud si nejste jistí, zda do toho vaše firma spadá, zeptejte se.</p>
+          </details>
+          <details>
+            <summary>Mluvíte vietnamsky?</summary>
+            <p>Ano. Spolupráci můžeme vést česky, vietnamsky nebo anglicky. <a class="link" href="vi/" hreflang="vi" lang="vi">Thông tin bằng tiếng Việt</a>.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · KONTAKT – hodiny ze šipky + formulář -->
+  <section class="ch ch--dark ch--end" id="kontakt">
+    <div class="row">
+      <div class="lane"><div class="spot spot--clock" data-a="clock"></div></div>
+      <div class="copy reveal">
+        <p class="eyebrow">Začněme rozhovorem</p>
+        <h2>Čas na změnu <span class="hl hl--dark">běží</span>.</h2>
+        <p class="lead">Napište nám pár vět o&nbsp;firmě a&nbsp;o&nbsp;tom, co zvažujete. Ozveme se do dvou pracovních dnů a&nbsp;domluvíme úvodní rozhovor – u&nbsp;vás ve firmě, u&nbsp;nás nebo online.</p>
+        <form class="lead-form lead-form--dark" data-lead-form action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="87440ae8-a6c4-4532-931f-6975420a26d3">
+          <input type="hidden" name="subject" value="Nový zájemce – úvodní rozhovor (web, úvod)">
+          <input type="hidden" name="from_name" value="legacyenterprises.cz">
+          <input type="hidden" name="zdroj" value="úvodní stránka – kontakt">
+          <input type="hidden" name="redirect" value="https://legacyenterprises.cz/podekovani.html">
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f-grid">
+            <label>Jméno<input name="name" autocomplete="name" required></label>
+            <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+            <label>Telefon <small>(nepovinné)</small><input type="tel" name="telefon" autocomplete="tel"></label>
+            <label>Co zvažujete
+              <select name="zamer">
+                <option>Zatím jen přemýšlím</option>
+                <option>Předání v rodině</option>
+                <option>Předání vlastním lidem</option>
+                <option>Prodej firmy</option>
+                <option>Diagnostika firmy</option>
+                <option>Něco jiného</option>
+              </select>
+            </label>
+          </div>
+          <label>Pár vět o&nbsp;firmě <small>(nepovinné)</small><textarea name="message" rows="3"></textarea></label>
+          <label class="f-check"><input type="checkbox" name="souhlas" value="ano" required> Souhlasím se zpracováním údajů za účelem odpovědi (<a href="ochrana-osobnich-udaju.html">podrobnosti</a>).</label>
+          <button class="btn btn--light" type="submit">Domluvit úvodní rozhovor</button>
+          <p class="f-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="note">Raději e-mail? <a class="link link--light" href="mailto:legacyenterprises.cz@gmail.com">legacyenterprises.cz@gmail.com</a> · Vše, co nám řeknete, zůstává mezi námi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/img/legent-noc.svg" alt="Legent – Legacy Enterprises" width="144" height="24">
+  <p>Legacy Enterprises s.r.o. · IČO 30341884</p>
+  <nav aria-label="Odkazy v patičce">
+    <a href="diagnostika.html">Diagnostika</a>
+    <a href="test-pripravenosti.html">Test připravenosti</a>
+    <a href="pripadova-studie.html">Výzkum</a>
+    <a href="vi/" hreflang="vi">Tiếng Việt</a>
+    <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+  </nav>
+</footer>
 </body>
 </html>
