@@ -16,6 +16,9 @@ npm install && npx playwright install chromium   # jednou
 npm test        # kontrola odkazů, zakázaného obsahu a smoke test v prohlížeči
 npm start       # http://localhost:8000
 npm run og      # přegeneruje assets/img/og.png
+python3 tools/faq-jsonld.py   # po změně otázek a odpovědí
 ```
+
+Testy hlídají: odkazy, zakázaný obsah, mobil i desktop, JS chyby a CSP, formuláře (i bez JS), přístupnost (axe).
 
 Pravidla obsahu a identity: [CLAUDE.md](CLAUDE.md). Nasazení: `.github/workflows/pages.yml` (jen větev `main`).

@@ -26,3 +26,11 @@ Závazná pravidla pro každou úpravu (lidé i AI). Při rozporu platí tento s
 - Před každým pushem `npm test` (statická kontrola + Playwright). Interní a obchodní dokumenty patří na Google Drive,
   ne do tohoto veřejného repozitáře.
 - Do `main` (= ostrý web) jen se souhlasem majitele. GitHub Pages: Source = **GitHub Actions**.
+
+## Bezpečnost a kvalita (doplněno 24. 12. 2026)
+- Každá stránka má `<meta http-equiv="Content-Security-Policy">`: jen vlastní soubory, `connect-src` a `form-action`
+  jen `https://api.web3forms.com`. Nová externí služba = upravit CSP na **všech** stránkách a uvést ji v ochraně údajů.
+  Inline `<script>` (kromě JSON-LD) a inline styly CSP zablokuje.
+- FAQ: po změně otázek v `.faq` spustit `python3 tools/faq-jsonld.py` (test hlídá soulad JSON-LD s otázkami).
+- Přístupnost WCAG 2 A/AA (axe) a funkčnost bez JavaScriptu jsou součástí `npm test`.
+- Text souhlasu ve formuláři musí být v jednom `<span>` (jinak se na mobilu rozpadne).
