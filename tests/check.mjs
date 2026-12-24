@@ -69,6 +69,7 @@ if (chromium) {
     const page = await ctx.newPage();
     const jsErr = [];
     page.on('pageerror', (e) => jsErr.push(e.message));
+    page.on('console', (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) jsErr.push('CSP: ' + m.text()); });
     await page.route('https://api.web3forms.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
     for (const u of pages) {
       jsErr.length = 0;
@@ -103,7 +104,7 @@ if (chromium) {
   let axeSrc = null;
   try { axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.warn('axe-core chybí – přeskakuji kontrolu přístupnosti'); }
   if (axeSrc) {
-    const page = await browser.newPage({ viewport: { width: 1366, height: 860 }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width: 1366, height: 860 }, reducedMotion: 'reduce', bypassCSP: true });
     for (const u of pages) {
       await page.goto(base + u); await page.addScriptTag({ content: axeSrc });
       await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
