@@ -100,6 +100,13 @@ if (chromium) {
     await Promise.all([page.waitForURL(/podekovani\.html/, { timeout: 5000 }).catch(() => fail('wizard: po odeslání nepřešel na poděkování')), page.click('button[type="submit"]')]);
     await ctx.close();
   }
+  // bez JavaScriptu: formuláře mají fungovat klasickým odesláním, test má vysvětlení
+  { const ctx = await browser.newContext({ javaScriptEnabled: false }); const p = await ctx.newPage();
+    await p.goto(base + '/test-pripravenosti.html');
+    if (!(await p.locator('noscript').count())) fail('test připravenosti: chybí <noscript> vysvětlení');
+    await p.goto(base + '/diagnostika.html');
+    if (!(await p.locator('input[name="email"]').isVisible())) fail('diagnostika bez JS: pole e-mail není vidět');
+    await ctx.close(); }
   // přístupnost (axe-core, WCAG 2 A/AA) – jen pokud je nainstalovaný
   let axeSrc = null;
   try { axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.warn('axe-core chybí – přeskakuji kontrolu přístupnosti'); }
