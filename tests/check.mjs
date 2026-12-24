@@ -49,7 +49,7 @@ const idx = readFileSync(join(ROOT, 'index.html'), 'utf8');
 if (!idx.includes('legent-grafit.svg') || !idx.includes('class="arrow"')) fail('index.html: hlavní stránka musí být v nové identitě (logo LEGENT + šipka)');
 
 // 2) smoke test v prohlížeči
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const server = createServer((req, res) => {
   let p = join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
