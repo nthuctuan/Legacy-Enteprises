@@ -48,6 +48,14 @@ if (readFileSync(join(ROOT, 'CNAME'), 'utf8').trim() !== 'legacyenterprises.cz')
 const idx = readFileSync(join(ROOT, 'index.html'), 'utf8');
 if (!idx.includes('legent-grafit.svg') || !idx.includes('class="arrow"')) fail('index.html: hlavní stránka musí být v nové identitě (logo LEGENT + šipka)');
 
+for (const f of ['index.html', 'diagnostika.html']) {
+  const s = readFileSync(join(ROOT, f), 'utf8');
+  const ld = s.match(/<script type="application\/ld\+json" id="faq-ld">([\s\S]*?)<\/script>/);
+  const n = (s.match(/<summary>/g) || []).length;
+  try { if (!ld || JSON.parse(ld[1]).mainEntity.length !== n) fail(`${f}: FAQ JSON-LD neodpovídá otázkám – spusťte python3 tools/faq-jsonld.py`); }
+  catch { fail(`${f}: FAQ JSON-LD není platný JSON`); }
+}
+
 // 2) smoke test v prohlížeči
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const server = createServer((req, res) => {
