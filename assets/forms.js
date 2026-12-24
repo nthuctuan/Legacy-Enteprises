@@ -71,5 +71,14 @@
     });
   }
 
-  document.querySelectorAll('[data-lead-form]').forEach(function (f) { initWizard(f); initSubmit(f); });
+  // zdroj kampaně z odkazu (např. QR kód: ?utm_source=akce&utm_campaign=prosinec) – bez cookies a bez ukládání,
+  // jen se přidá do odeslané zprávy, aby majitel viděl, odkud zájemce přišel
+  var q = new URLSearchParams(location.search), camp = [];
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) camp.push(k.slice(4) + '=' + v.slice(0, 60)); });
+  camp = camp.join(', ');   // nic se neukládá – platí jen na stránce, kam odkaz vede
+
+  document.querySelectorAll('[data-lead-form]').forEach(function (f) {
+    if (camp) { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'kampan'; h.value = camp; f.appendChild(h); }
+    initWizard(f); initSubmit(f);
+  });
 })();

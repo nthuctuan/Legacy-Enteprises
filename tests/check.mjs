@@ -87,6 +87,9 @@ if (chromium) {
       if (over > 1) fail(`${u} @${vp.width}: vodorovné přetečení ${over}px`);
       if (jsErr.length) fail(`${u} @${vp.width}: JS chyba ${jsErr.join('; ')}`);
     }
+    // zdroj kampaně z odkazu se přenese do formuláře
+    await page.goto(base + '/diagnostika.html?utm_source=qr&utm_campaign=test');
+    if ((await page.locator('input[name="kampan"]').inputValue().catch(() => '')) !== 'source=qr, campaign=test') fail('kampaň z odkazu se nepřenesla do formuláře');
     // test připravenosti
     await page.goto(base + '/test-pripravenosti.html');
     for (let i = 1; i <= 10; i++) await page.check(`input[name="q${i}"][value="${i % 3 === 0 ? 0 : i % 2 ? 2 : 1}"]`);
