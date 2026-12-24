@@ -120,3 +120,17 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .lead-form--dark .wizard__bar { background: var(--c-line-dark); }
 .lead-form--dark .wizard__bar span { background: var(--c-white); }
 .band .note { color: var(--c-silver); }
+
+/* ---------- tisk (test připravenosti, diagnostika, právní stránky) ------- */
+@media print {
+  .top, .skip, .arrow, .foot nav, .lead-form, .band .actions, .quiz button, .actions { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .page { padding: 0; }
+  .band { background: #fff; color: #000; border: 1px solid #999; }
+  .band .lead, .band .eyebrow { color: #000; }
+  .result[hidden] { display: none !important; }
+  .meter span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .faq details { break-inside: avoid; }
+  .faq details > p { display: block; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+}
