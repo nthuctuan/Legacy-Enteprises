@@ -1,0 +1,14 @@
+{
+  "name": "legacy-enterprises-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/check.mjs",
+    "og": "node tools/og.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.49.0"
+  }
+}
