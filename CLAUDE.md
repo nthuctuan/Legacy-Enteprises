@@ -34,3 +34,8 @@ Závazná pravidla pro každou úpravu (lidé i AI). Při rozporu platí tento s
 - FAQ: po změně otázek v `.faq` spustit `python3 tools/faq-jsonld.py` (test hlídá soulad JSON-LD s otázkami).
 - Přístupnost WCAG 2 A/AA (axe) a funkčnost bez JavaScriptu jsou součástí `npm test`.
 - Text souhlasu ve formuláři musí být v jednom `<span>` (jinak se na mobilu rozpadne).
+
+## Ceník a administrace
+- Ceny jen v `assets/data/cenik.json` (žádné ceny natvrdo v HTML). Navrhované ceny jsou hypotéza – zveřejnit až se souhlasem majitele (`"zverejnit": true`).
+- Plán, skutečnost a náklady nikdy do repozitáře (je veřejný) – jen localStorage v /admin/ a export na Drive.
+- Novou stránku přidej do `tools/layout.py`, `sitemap.xml`, `pages.yml` (seznam souborů) a případně do `tools/faq-jsonld.py`.

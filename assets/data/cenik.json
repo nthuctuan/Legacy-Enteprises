@@ -1,0 +1,196 @@
+{
+  "verze": "2026-12-25",
+  "zverejnit": false,
+  "mena": "Kč",
+  "dph": "Ceny jsou bez DPH.",
+  "poznamka": "Orientační ceník. Přesnou cenu potvrdíme po úvodním rozhovoru, vždy předem a písemně.",
+  "pilot": {
+    "aktivni": true,
+    "sleva": 30,
+    "text": "Pilotní cena pro prvních 10 firem v roce 2027 výměnou za zpětnou vazbu a referenci."
+  },
+  "kategorie": [
+    {
+      "id": "rozjezd",
+      "nazev": "Rozjezd · Venture Studio",
+      "sluzby": [
+        {
+          "id": "rozjezd-konzultace",
+          "nazev": "Úvodní konzultace záměru",
+          "popis": "30–45 minut, zjistíme, kde jste a co dává smysl udělat jako první.",
+          "cena": 0,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        },
+        {
+          "id": "rozjezd-validace",
+          "nazev": "Ověření záměru",
+          "popis": "Zákazník, konkurence, cena a první test poptávky. Výstup: doporučení pokračovat, upravit, nebo nechat být.",
+          "cena": 19900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": true
+        },
+        {
+          "id": "rozjezd-plan",
+          "nazev": "Podnikatelský plán a finanční model",
+          "popis": "Plán pro vás, banku i investora: trh, nabídka, cash flow na 3 roky a bod zvratu.",
+          "cena": 34900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": true
+        },
+        {
+          "id": "rozjezd-zalozeni",
+          "nazev": "Založení a nastavení firmy",
+          "popis": "Právní forma, účty, účetnictví, smlouvy a základní systémy. Poplatky notáři a úřadům se účtují zvlášť.",
+          "cena": 9900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        },
+        {
+          "id": "rozjezd-program",
+          "nazev": "Rozjezdový program",
+          "popis": "Pravidelné vedení prvních měsíců: nabídka, první zákazníci, procesy a čísla.",
+          "cena": 14900,
+          "jednotka": "měsíc",
+          "typ": "pevna",
+          "pilot": true
+        },
+        {
+          "id": "rozjezd-investor",
+          "nazev": "Příprava na investora nebo banku",
+          "popis": "Prezentace, čísla a nácvik jednání.",
+          "cena": 24900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        }
+      ]
+    },
+    {
+      "id": "rozvoj",
+      "nazev": "Rozvoj · AI implementace",
+      "sluzby": [
+        {
+          "id": "ai-konzultace",
+          "nazev": "Úvodní konzultace",
+          "popis": "Projdeme, kde vám utíká čas a co se dá zjednodušit.",
+          "cena": 0,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        },
+        {
+          "id": "ai-audit",
+          "nazev": "Audit procesů a AI příležitostí",
+          "popis": "Mapa procesů, odhad úspory času a pořadí kroků podle návratnosti.",
+          "cena": 24900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": true
+        },
+        {
+          "id": "ai-pilot",
+          "nazev": "Pilotní automatizace jednoho procesu",
+          "popis": "Jeden proces od zadání po provoz, s měřením před a po.",
+          "cena": 49000,
+          "jednotka": "",
+          "typ": "od",
+          "pilot": true
+        },
+        {
+          "id": "ai-zavedeni",
+          "nazev": "Zavedení a napojení na vaše systémy",
+          "popis": "Rozšíření ověřeného řešení do dalších procesů a systémů.",
+          "cena": 120000,
+          "jednotka": "",
+          "typ": "od",
+          "pilot": false
+        },
+        {
+          "id": "ai-skoleni",
+          "nazev": "Školení týmu",
+          "popis": "Půldenní praktické školení práce s AI a pravidel bezpečného používání.",
+          "cena": 14900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        },
+        {
+          "id": "ai-sprava",
+          "nazev": "Správa a rozvoj",
+          "popis": "Dohled, úpravy a další vylepšení po spuštění.",
+          "cena": 6900,
+          "jednotka": "měsíc",
+          "typ": "od",
+          "pilot": false
+        }
+      ]
+    },
+    {
+      "id": "nastupnictvi",
+      "nazev": "Nástupnictví",
+      "sluzby": [
+        {
+          "id": "nast-rozhovor",
+          "nazev": "Úvodní rozhovor",
+          "popis": "30–45 minut, důvěrně. Zjistíme, co řešíte a jestli vám umíme pomoct.",
+          "cena": 0,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        },
+        {
+          "id": "diagnostika",
+          "nazev": "Diagnostika „Připraveno k předání“",
+          "popis": "Lidé, procesy, čísla, mapa rizik a písemný plán předání. Cena podle velikosti firmy.",
+          "cena": 19900,
+          "cenaDo": 49900,
+          "jednotka": "",
+          "typ": "rozpeti",
+          "pilot": true
+        },
+        {
+          "id": "oceneni",
+          "nazev": "Orientační ocenění firmy",
+          "popis": "Cenové rozpětí z čísel firmy dřív, než jde na trh.",
+          "cena": 19900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": true
+        },
+        {
+          "id": "priprava",
+          "nazev": "Příprava firmy na předání",
+          "popis": "Postupné provedení plánu z diagnostiky, obvykle 3–12 měsíců.",
+          "cena": 12000,
+          "jednotka": "měsíc",
+          "typ": "od",
+          "pilot": false
+        },
+        {
+          "id": "prodej",
+          "nazev": "Předání nebo prodej firmy",
+          "popis": "Hledání nástupce nebo kupce, jednání a smlouvy. Odměna až při úspěšném předání.",
+          "cena": 4,
+          "min": 150000,
+          "jednotka": "",
+          "typ": "procento",
+          "pilot": false
+        },
+        {
+          "id": "po-prevzeti",
+          "nazev": "Podpora po převzetí (100 dní)",
+          "popis": "Plán prvních 100 dní pro nástupce nebo kupce a pravidelné kontroly.",
+          "cena": 24900,
+          "jednotka": "",
+          "typ": "pevna",
+          "pilot": false
+        }
+      ]
+    }
+  ]
+}

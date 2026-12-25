@@ -1,6 +1,6 @@
 """Vygeneruje/aktualizuje JSON-LD FAQPage z <details> v .faq. Spuštění: python3 tools/faq-jsonld.py"""
 import re, html, json
-for f in ['index.html', 'diagnostika.html']:
+for f in ['index.html', 'diagnostika.html', 'venture-studio.html', 'ai-implementace.html', 'nastupnictvi.html']:
     s = open(f, encoding='utf-8').read()
     faq = re.search(r'<div class="faq">(.*?)\n\s*</div>', s, re.S).group(1)
     items = []

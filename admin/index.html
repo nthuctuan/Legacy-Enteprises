@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Správa ceníku a controlling – Legacy Enterprises</title>
+<meta name="description" content="Interní stránka pro majitele: ceny služeb, plán tržeb, náklady a klíčové ukazatele.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/koncept.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/cenik.js" defer></script>
+<script src="../assets/admin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="top">
+  <a class="top__logo" href="../" aria-label="Legacy Enterprises – úvodní stránka">
+    <img class="top__full" src="../assets/img/legent-grafit.svg" alt="Legent – Legacy Enterprises" width="144" height="24">
+    <img class="top__mark" src="../assets/img/favicon.svg" alt="Legent – Legacy Enterprises" width="32" height="32">
+  </a>
+  <nav class="top__nav" aria-label="Hlavní navigace">
+    <a href="../venture-studio.html">Rozjezd</a>
+    <a href="../ai-implementace.html">AI a rozvoj</a>
+    <a href="../nastupnictvi.html">Nástupnictví</a>
+    <a href="../pripadova-studie.html">Výzkum</a>
+    <a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </nav>
+  <details class="top__menu"><summary>Menu</summary>
+    <nav aria-label="Menu">
+      <a href="../venture-studio.html">Rozjezd</a>
+      <a href="../ai-implementace.html">AI a rozvoj</a>
+      <a href="../nastupnictvi.html">Nástupnictví</a>
+      <a href="../pripadova-studie.html">Výzkum</a>
+      <a href="../diagnostika.html">Diagnostika</a>
+      <a href="../test-pripravenosti.html">Test připravenosti</a>
+      <a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </nav>
+  </details>
+</header>
+
+<main id="obsah" class="page adm">
+  <div class="row">
+    <section class="copy">
+      <p class="eyebrow">Interní · jen pro majitele</p>
+      <h1>Ceník a&nbsp;controlling</h1>
+      <p class="lead">Zde nastavíte ceny služeb pro všechny stránky webu a&nbsp;spočítáte plán tržeb, náklady a&nbsp;klíčové ukazatele. Vše se ukládá <strong>jen v&nbsp;tomto prohlížeči</strong> – nic se neodesílá.</p>
+      <ol class="steps">
+        <li><b>Upravte ceny</b><span>Tabulka níže. Výsledky se přepočítají hned.</span></li>
+        <li><b>Zkontrolujte náhled</b><span>„Náhled na webu“ ukáže ceník na stránkách jen vám.</span></li>
+        <li><b>Stáhněte cenik.json</b><span>Nahrajte ho do repozitáře do assets/data/ (odkaz níže).</span></li>
+        <li><b>Zveřejněte</b><span>Zaškrtněte „Zveřejnit ceník“ a&nbsp;soubor znovu nahrajte.</span></li>
+      </ol>
+      <noscript><p class="lead">Tato stránka potřebuje JavaScript.</p></noscript>
+      <div class="adm__bar">
+        <button class="btn" type="button" data-act="nahled">Náhled na webu</button>
+        <button class="btn btn--ghost" type="button" data-act="nahled-off">Ukončit náhled</button>
+        <button class="btn" type="button" data-act="export-cenik">Stáhnout cenik.json</button>
+        <button class="btn btn--ghost" type="button" data-act="export-all">Uložit controlling (soubor)</button>
+        <button class="btn btn--ghost" type="button" data-act="import">Načíst soubor</button>
+        <input id="import" type="file" accept="application/json,.json" hidden>
+        <button class="btn btn--ghost" type="button" data-act="reload">Načíst ceny z&nbsp;webu</button>
+      </div>
+      <p class="note" data-msg role="status" aria-live="polite"></p>
+      <p class="note">Nahrání na web: <a class="link" href="https://github.com/nthuctuan/Legacy-Enteprises/upload/main/assets/data">GitHub → assets/data → Upload files</a>. Soubor s&nbsp;controllingem (plán, skutečnost, náklady) ukládejte na Google Drive, <b>ne</b> do repozitáře – repozitář je veřejný.</p>
+    </section>
+
+    <section>
+      <h2>Nastavení ceníku</h2>
+      <div class="f-grid">
+        <label class="f-check"><input type="checkbox" data-k="zverejnit"> <span>Zveřejnit ceník na webu</span></label>
+        <label class="f-check"><input type="checkbox" data-k="pilot.aktivni"> <span>Pilotní ceny aktivní</span></label>
+        <label>Pilotní sleva (%)<input type="number" min="0" max="100" step="1" data-k="pilot.sleva"></label>
+        <label>Měna<input data-k="mena"></label>
+        <label>Text o&nbsp;DPH<input data-k="dph"></label>
+        <label>Text pilotu<input data-k="pilot.text"></label>
+      </div>
+      <label>Poznámka pod ceníkem<input data-k="poznamka"></label>
+    </section>
+
+    <section>
+      <h2>Služby, ceny a&nbsp;plán</h2>
+      <p class="note">Typ: pevná, od, rozpětí (cena–cena do), procento (z&nbsp;hodnoty obchodu, s&nbsp;minimem). U&nbsp;měsíčních služeb zadejte do plánu počet klient-měsíců za rok. „Náklady %“ jsou přímé náklady zakázky (subdodávky, nástroje).</p>
+      <label class="inl"><input type="checkbox" data-k="_pilotVPlanu"> Počítat plán s&nbsp;pilotními cenami</label>
+      <div class="tbl-wrap"><table class="tbl" data-tbl="sluzby"></table></div>
+    </section>
+
+    <section>
+      <h2>Fixní náklady</h2>
+      <div class="tbl-wrap"><table class="tbl" data-tbl="naklady"></table></div>
+    </section>
+
+    <section>
+      <h2>Výsledky (rok)</h2>
+      <dl class="kpis" data-out="kpis"></dl>
+      <div class="bars" data-out="bars"></div>
+    </section>
+
+    <section>
+      <h2>Obchodní trychtýř a&nbsp;ukazatele</h2>
+      <div class="f-grid">
+        <label>Cíl: kontakt → konzultace (%)<input type="number" step="1" data-k="_kpi.konv1"></label>
+        <label>Cíl: konzultace → smlouva (%)<input type="number" step="1" data-k="_kpi.konv2"></label>
+        <label>Náklady na získání klientů / rok (Kč)<input type="number" step="1000" data-k="_kpi.akvizice"></label>
+        <label>Cíl CLV : CAC (×)<input type="number" step="0.5" data-k="_kpi.clvcac"></label>
+        <label>Skutečnost: kontakty<input type="number" step="1" data-k="_kpi.skLeady"></label>
+        <label>Skutečnost: konzultace<input type="number" step="1" data-k="_kpi.skKonz"></label>
+        <label>Skutečnost: smlouvy<input type="number" step="1" data-k="_kpi.skSml"></label>
+        <label>Skutečnost: ukončené smlouvy před předáním<input type="number" step="1" data-k="_kpi.skChurn"></label>
+      </div>
+      <dl class="kpis" data-out="funnel"></dl>
+      <p class="src">Cílové hodnoty podle případové studie: konverze 40&nbsp;% a&nbsp;29&nbsp;%, odchod klientů pod 20&nbsp;% ročně, CLV/CAC nad 5&nbsp;:&nbsp;1. Jde o&nbsp;předpoklady k&nbsp;ověření.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <img src="../assets/img/legent-noc.svg" alt="Legent – Legacy Enterprises" width="144" height="24">
+  <p>Legacy Enterprises s.r.o. · IČO 30341884</p>
+  <nav aria-label="Odkazy v patičce">
+    <a href=".././">Úvod</a>
+    <a href="../venture-studio.html">Rozjezd</a>
+    <a href="../ai-implementace.html">AI a rozvoj</a>
+    <a href="../nastupnictvi.html">Nástupnictví</a>
+    <a href="../diagnostika.html">Diagnostika</a>
+    <a href="../test-pripravenosti.html">Test připravenosti</a>
+    <a href="../pripadova-studie.html">Výzkum</a>
+    <a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    <a href="../ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+  </nav>
+</footer>
+</body>
+</html>

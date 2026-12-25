@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /podekovani.html
+Disallow: /admin/
 
 Sitemap: https://legacyenterprises.cz/sitemap.xml

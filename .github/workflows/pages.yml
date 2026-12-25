@@ -30,7 +30,7 @@ jobs:
       - name: Sestavit _site (jen veřejné soubory)
         run: |
           mkdir _site
-          cp -r index.html diagnostika.html test-pripravenosti.html pripadova-studie.html ochrana-osobnich-udaju.html podekovani.html 404.html vi assets CNAME robots.txt sitemap.xml favicon.ico site.webmanifest _site/
+          cp -r index.html venture-studio.html ai-implementace.html nastupnictvi.html diagnostika.html test-pripravenosti.html pripadova-studie.html ochrana-osobnich-udaju.html podekovani.html 404.html vi admin assets CNAME robots.txt sitemap.xml favicon.ico site.webmanifest _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

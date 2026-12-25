@@ -48,16 +48,16 @@ if (readFileSync(join(ROOT, 'CNAME'), 'utf8').trim() !== 'legacyenterprises.cz')
 const idx = readFileSync(join(ROOT, 'index.html'), 'utf8');
 if (!idx.includes('legent-grafit.svg') || !idx.includes('class="arrow"')) fail('index.html: hlavní stránka musí být v nové identitě (logo LEGENT + šipka)');
 
-for (const f of ['index.html', 'diagnostika.html']) {
+for (const f of ['index.html', 'diagnostika.html', 'venture-studio.html', 'ai-implementace.html', 'nastupnictvi.html']) {
   const s = readFileSync(join(ROOT, f), 'utf8');
   const ld = s.match(/<script type="application\/ld\+json" id="faq-ld">([\s\S]*?)<\/script>/);
-  const n = (s.match(/<summary>/g) || []).length;
+  const n = (s.match(/<details>\s*<summary>/g) || []).length;
   try { if (!ld || JSON.parse(ld[1]).mainEntity.length !== n) fail(`${f}: FAQ JSON-LD neodpovídá otázkám – spusťte python3 tools/faq-jsonld.py`); }
   catch { fail(`${f}: FAQ JSON-LD není platný JSON`); }
 }
 
 // 2) smoke test v prohlížeči
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.json': 'application/json', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const server = createServer((req, res) => {
   let p = join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
@@ -109,6 +109,17 @@ if (chromium) {
     await page.fill('input[name="name"]', 'Test'); await page.fill('input[name="email"]', 'test@example.com');
     await page.check('input[name="souhlas"]');
     await Promise.all([page.waitForURL(/podekovani\.html/, { timeout: 5000 }).catch(() => fail('wizard: po odeslání nepřešel na poděkování')), page.click('button[type="submit"]')]);
+    // ceník: skrytý, dokud není zveřejněn; náhled z administrace ho ukáže jen v tomto prohlížeči
+    await page.goto(base + '/nastupnictvi.html'); await page.waitForTimeout(300);
+    if (await page.locator('[data-cenik]').isVisible()) fail('ceník je vidět, ačkoli není zveřejněn');
+    await page.goto(base + '/admin/');
+    await page.waitForSelector('[data-s="2.2.cena"]');
+    await page.fill('[data-s="2.2.cena"]', '12345');
+    if (!/12\s345/.test(await page.textContent('[data-calc="oceneni.unit"]'))) fail('admin: změna ceny se nepromítla do výpočtu');
+    await page.evaluate(() => document.querySelector('[data-act="nahled"]').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await page.goto(base + '/nastupnictvi.html'); await page.waitForSelector('[data-cenik]:not([hidden])', { timeout: 3000 }).catch(() => {});
+    if (!/12\s345/.test(await page.locator('[data-cenik]').textContent())) fail('náhled ceníku: cena z administrace se na stránce neukázala');
+    await page.evaluate(() => localStorage.clear());
     await ctx.close();
   }
   // bez JavaScriptu: formuláře mají fungovat klasickým odesláním, test má vysvětlení

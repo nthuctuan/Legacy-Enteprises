@@ -22,3 +22,19 @@ python3 tools/faq-jsonld.py   # po změně otázek a odpovědí
 Testy hlídají: odkazy, zakázaný obsah, mobil i desktop, JS chyby a CSP, formuláře (i bez JS), přístupnost (axe).
 
 Pravidla obsahu a identity: [CLAUDE.md](CLAUDE.md). Nasazení: `.github/workflows/pages.yml` (jen větev `main`).
+
+## Služby, ceník a administrace (25. 12. 2026)
+
+| Stránka | Účel |
+|---|---|
+| `venture-studio.html` | 01 Rozjezd – Venture Studio (startupy, nové firmy a projekty) |
+| `ai-implementace.html` | 02 Rozvoj – AI implementace a automatizace procesů |
+| `nastupnictvi.html` | 03 Nástupnictví – cesty, služby, postup, pravidla důvěry, péče po převzetí |
+| `admin/` | interní: ceník, plán tržeb, náklady, KPI (noindex, mimo sitemap, zakázáno v robots.txt) |
+
+- **Ceník má jediný zdroj** `assets/data/cenik.json`; `assets/cenik.js` ho vykreslí do sekcí `[data-cenik]`
+  na všech třech stránkách. Dokud je `"zverejnit": false`, jsou sekce skryté.
+- **Administrace** `/admin/`: úprava cen → „Náhled na webu“ (jen v prohlížeči majitele) → „Stáhnout cenik.json“
+  → nahrát do `assets/data/`. Plán, skutečnost a náklady zůstávají v prohlížeči; export patří na Drive, ne do repozitáře.
+  Stránka nemá heslo – neobsahuje nic tajného (ceny jsou v JSON, controlling jen lokálně).
+- Navigaci a patičku všech českých stránek sjednotí `python3 tools/layout.py`; FAQ JSON-LD `python3 tools/faq-jsonld.py`.
